@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letty Engineering - Building Tomorrow's Infrastructure Today</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 64, 175, 0.9);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="bg-primary text-white sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <!-- Top contact bar -->
+            <div class="flex justify-between items-center py-2 text-sm border-b border-blue-600">
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-phone-line text-sm"></i>
+                        </div>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-mail-line text-sm"></i>
+                        </div>
+                        <span>info@lettyengineering.com</span>
+                    </div>
+                </div>
+                <button class="bg-secondary hover:bg-blue-400 px-4 py-1 !rounded-button text-sm whitespace-nowrap transition-colors">
+                    Get a Quote
+                </button>
+            </div>
+            
+            <!-- Main navigation -->
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-['Pacifico'] font-bold">
+                    Letty Engineering
+                </div>
+                <nav class="flex space-x-8">
+                    <a href="#" class="hover:text-blue-300 transition-colors">Home</a>
+                    <a href="#services" class="hover:text-blue-300 transition-colors">Services</a>
+                    <a href="#about" class="hover:text-blue-300 transition-colors">About</a>
+                    <a href="#projects" class="hover:text-blue-300 transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-blue-300 transition-colors">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center parallax-bg" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20construction%20site%20with%20steel%20beams%20and%20concrete%20structures%20under%20blue%20sky%2C%20professional%20engineering%20project%20with%20cranes%20and%20workers%20in%20safety%20gear%2C%20clean%20industrial%20architecture%20background%2C%20high%20quality%20construction%20photography%20with%20natural%20lighting%20and%20professional%20composition&width=1920&height=1080&seq=hero1&orientation=landscape')">
+        <div class="absolute inset-0 bg-primary bg-opacity-60"></div>
+        <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                Building Tomorrow's Infrastructure Today
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90 leading-relaxed">
+                With over 25 years of excellence in construction and engineering, we deliver innovative solutions that shape the future of infrastructure development across the nation.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-secondary hover:bg-blue-400 text-white px-8 py-4 !rounded-button text-lg font-semibold whitespace-nowrap transition-colors">
+                    Our Services
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 !rounded-button text-lg font-semibold whitespace-nowrap transition-colors">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    We provide comprehensive engineering and construction solutions for projects of all scales
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-building-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Commercial Construction</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        From office complexes to retail centers, we deliver high-quality commercial buildings that meet modern business needs.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-road-map-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Infrastructure Development</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Roads, bridges, and utilities infrastructure projects that connect communities and drive economic growth.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-home-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Residential Projects</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Custom homes and residential developments built with attention to detail and sustainable practices.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-tools-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Project Management</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Comprehensive project oversight ensuring timely delivery, budget control, and quality assurance.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-plant-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Environmental Engineering</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Sustainable solutions and environmental compliance for all construction and development projects.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-settings-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Maintenance Services</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Ongoing maintenance and renovation services to keep your infrastructure in optimal condition.
+                    </p>
+                    <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <img src="https://readdy.ai/api/search-image?query=professional%20engineering%20team%20in%20modern%20office%20with%20blueprints%20and%20construction%20plans%2C%20diverse%20group%20of%20engineers%20and%20architects%20working%20together%2C%20corporate%20business%20environment%20with%20clean%20modern%20interior%20design%20and%20natural%20lighting&width=600&height=600&seq=about1&orientation=squarish" 
+                         alt="Letty Engineering Team" 
+                         class="rounded-lg shadow-lg w-full h-96 object-cover object-top">
+                </div>
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">About Letty Engineering</h2>
+                    <div class="w-16 h-1 bg-primary mb-8"></div>
+                    
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Founded in 1998, Letty Engineering has been at the forefront of construction and infrastructure development, delivering exceptional results that exceed client expectations and industry standards.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary mb-2">25+</h3>
+                            <p class="text-gray-600">Years of Experience</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary mb-2">500+</h3>
+                            <p class="text-gray-600">Projects Completed</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary mb-2">50+</h3>
+                            <p class="text-gray-600">Expert Engineers</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary mb-2">98%</h3>
+                            <p class="text-gray-600">Client Satisfaction</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="ri-check-line text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">ISO 9001:2015 Quality Management Certified</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="ri-check-line text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">OSHA Safety Excellence Award Winner</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="ri-check-line text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">LEED Green Building Certified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                    Explore our portfolio of successful construction and engineering projects
+                </p>
+                
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button class="px-6 py-2 bg-primary text-white !rounded-button whitespace-nowrap">All Projects</button>
+                    <button class="px-6 py-2 bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 !rounded-button whitespace-nowrap">Commercial</button>
+                    <button class="px-6 py-2 bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 !rounded-button whitespace-nowrap">Infrastructure</button>
+                    <button class="px-6 py-2 bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 !rounded-button whitespace-nowrap">Residential</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20glass%20office%20building%20with%20steel%20structure%20and%20contemporary%20architecture%2C%20professional%20commercial%20construction%20project%20with%20clean%20lines%20and%20geometric%20design%2C%20urban%20business%20district%20setting%20with%20blue%20sky%20background&width=400&height=300&seq=project1&orientation=landscape" 
+                             alt="Downtown Business Center" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Downtown Business Center</h3>
+                        <p class="text-gray-600 mb-2">New York, NY</p>
+                        <span class="inline-block bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">Commercial</span>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20concrete%20bridge%20spanning%20over%20river%20with%20elegant%20engineering%20design%2C%20infrastructure%20construction%20project%20with%20curved%20architectural%20elements%2C%20professional%20engineering%20photography%20with%20natural%20landscape%20background&width=400&height=300&seq=project2&orientation=landscape" 
+                             alt="Riverside Bridge Project" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Riverside Bridge Project</h3>
+                        <p class="text-gray-600 mb-2">Chicago, IL</p>
+                        <span class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Infrastructure</span>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=luxury%20residential%20development%20with%20modern%20townhouses%20and%20landscaped%20gardens%2C%20contemporary%20housing%20construction%20project%20with%20clean%20architectural%20design%2C%20suburban%20residential%20community%20with%20professional%20landscaping&width=400&height=300&seq=project3&orientation=landscape" 
+                             alt="Oakwood Residential Complex" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Oakwood Residential Complex</h3>
+                        <p class="text-gray-600 mb-2">Los Angeles, CA</p>
+                        <span class="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">Residential</span>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20industrial%20manufacturing%20facility%20with%20steel%20frame%20construction%2C%20large%20scale%20commercial%20building%20project%20with%20contemporary%20industrial%20architecture%2C%20professional%20construction%20photography%20with%20clear%20blue%20sky&width=400&height=300&seq=project4&orientation=landscape" 
+                             alt="Metro Industrial Park" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Metro Industrial Park</h3>
+                        <p class="text-gray-600 mb-2">Houston, TX</p>
+                        <span class="inline-block bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">Commercial</span>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=highway%20construction%20project%20with%20multiple%20lanes%20and%20modern%20road%20infrastructure%2C%20large%20scale%20transportation%20engineering%20project%20with%20concrete%20barriers%20and%20professional%20road%20construction%20equipment&width=400&height=300&seq=project5&orientation=landscape" 
+                             alt="Highway 95 Extension" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Highway 95 Extension</h3>
+                        <p class="text-gray-600 mb-2">Phoenix, AZ</p>
+                        <span class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Infrastructure</span>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-64">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20shopping%20mall%20construction%20with%20glass%20facade%20and%20contemporary%20retail%20architecture%2C%20large%20commercial%20development%20project%20with%20professional%20construction%20quality%20and%20urban%20setting&width=400&height=300&seq=project6&orientation=landscape" 
+                             alt="Westfield Shopping Center" 
+                             class="w-full h-full object-cover object-top">
+                        <div class="project-overlay">
+                            <button class="bg-white text-primary px-6 py-3 !rounded-button font-semibold whitespace-nowrap">View Details</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Westfield Shopping Center</h3>
+                        <p class="text-gray-600 mb-2">Miami, FL</p>
+                        <span class="inline-block bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">Commercial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-blue-600">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
+                <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+                    Hear from satisfied clients who have experienced our commitment to excellence
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg p-8 shadow-xl">
+                    <div class="flex items-center mb-6">
+                        <img src="https://readdy.ai/api/search-image?query=professional%20business%20executive%20portrait%2C%20confident%20middle%20aged%20man%20in%20business%20suit%20with%20friendly%20smile%2C%20corporate%20headshot%20photography%20with%20clean%20background%20and%20professional%20lighting&width=80&height=80&seq=testimonial1&orientation=squarish" 
+                             alt="Michael Rodriguez" 
+                             class="w-16 h-16 rounded-full object-cover object-top mr-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800">Michael Rodriguez</h4>
+                            <p class="text-gray-600">CEO, Rodriguez Development Group</p>
+                        </div>
+                    </div>
+                    <blockquote class="text-lg text-gray-700 italic leading-relaxed">
+                        "Letty Engineering exceeded our expectations on the Downtown Business Center project. Their attention to detail, professional project management, and commitment to deadlines made them the perfect partner for our $50M development. We've already contracted them for three additional projects."
+                    </blockquote>
+                    <div class="flex justify-center mt-8 space-x-2">
+                        <div class="w-3 h-3 bg-primary rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Ready to start your next construction project? Contact us for a consultation
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Send Us a Message</h3>
+                    <form class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="John Smith">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="john@company.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Project Details</label>
+                            <textarea rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Please describe your project requirements, timeline, and budget..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-4 !rounded-button text-lg font-semibold whitespace-nowrap transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Contact Information</h3>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="ri-map-pin-line text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Office Address</h4>
+                                <p class="text-gray-600">
+                                    1250 Construction Boulevard<br>
+                                    Suite 400<br>
+                                    Denver, CO 80202
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="ri-phone-line text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Phone Numbers</h4>
+                                <p class="text-gray-600">
+                                    Main: +1 (555) 123-4567<br>
+                                    Emergency: +1 (555) 123-4568
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="ri-mail-line text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Email Addresses</h4>
+                                <p class="text-gray-600">
+                                    General: info@lettyengineering.com<br>
+                                    Projects: projects@lettyengineering.com
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="ri-time-line text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-2">Business Hours</h4>
+                                <p class="text-gray-600">
+                                    Monday - Friday: 8:00 AM - 6:00 PM<br>
+                                    Saturday: 9:00 AM - 3:00 PM<br>
+                                    Sunday: Emergency Only
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 h-64 bg-gray-200 rounded-lg overflow-hidden" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-['Pacifico'] font-bold mb-6">Letty Engineering</div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Building tomorrow's infrastructure with innovative engineering solutions and unwavering commitment to excellence.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition-colors">
+                            <i class="ri-facebook-fill text-white"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition-colors">
+                            <i class="ri-twitter-fill text-white"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition-colors">
+                            <i class="ri-linkedin-fill text-white"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition-colors">
+                            <i class="ri-instagram-fill text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Our Team</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">News & Updates</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Commercial Construction</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Infrastructure Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Residential Projects</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Project Management</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Environmental Engineering</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Stay updated with our latest projects and industry insights.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none focus:border-primary text-white">
+                        <button class="bg-primary hover:bg-blue-600 px-6 py-2 rounded-r-lg transition-colors whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h5 class="font-semibold mb-4">Certifications</h5>
+                        <div class="flex space-x-4">
+                            <div class="w-8 h-8 bg-gray-700 rounded flex items-center justify-center">
+                                <i class="ri-award-line text-gray-300"></i>
+                            </div>
+                            <div class="w-8 h-8 bg-gray-700 rounded flex items-center justify-center">
+                                <i class="ri-shield-check-line text-gray-300"></i>
+                            </div>
+                            <div class="w-8 h-8 bg-gray-700 rounded flex items-center justify-center">
+                                <i class="ri-leaf-line text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Letty Engineering. All rights reserved. | Privacy Policy | Terms of Service
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script id="navigation-scroll">
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('header');
+            let lastScrollY = window.scrollY;
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('shadow-lg');
+                } else {
+                    header.classList.remove('shadow-lg');
+                }
+            });
+        });
+    </script>
+
+    <script id="smooth-scroll">
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script id="project-filter">
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('#projects button');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                    });
+                    
+                    this.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                    this.classList.add('bg-primary', 'text-white');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
